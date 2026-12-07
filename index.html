@@ -17,11 +17,11 @@ const SUPABASE_KEY = "sb_publishable_Yt_it--YjtabSqjqcnb87g_4Vl4SAyD";   // the 
 // ---------------------------------------------------------------------------
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#151412,#f3efe9);--soft:light-dark(#6b645c,#a89f95);--line:light-dark(#e7e2dc,#2b2825);--card:light-dark(#faf8f6,#1b1917);--or:#f47a20;--orInk:#1a0d02;--go:light-dark(#1f7a3a,#2f9a52);--no:light-dark(#a33a2a,#c0513f)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,Sarabun,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;padding:0 14px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
@@ -31,9 +31,11 @@ button:disabled{opacity:.45;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{background:var(--or);color:var(--orInk);position:relative;overflow:hidden}
 header .wrap{position:relative;padding-block:28px 24px;z-index:1}
-header h1{font:800 clamp(38px,9vw,52px)/1.02 "Barlow Condensed",sans-serif;margin:0}
+header h1{padding-right:76px}
+header h1{font:800 clamp(38px,9vw,52px)/1.02 "Barlow Condensed",Sarabun,sans-serif;margin:0}
 header p{margin:6px 0 0;font-weight:600;max-width:30ch}
 header svg{position:absolute;right:-20px;top:0;height:100%;width:min(55%,380px);opacity:.9}
+.lang{position:absolute;top:12px;right:max(4vw,16px);z-index:2;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--orInk);color:#fff;font-weight:700}
 #demo{background:var(--ink);color:var(--bg);padding:10px 0;font-size:14px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:8px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
@@ -47,14 +49,14 @@ header svg{position:absolute;right:-20px;top:0;height:100%;width:min(55%,380px);
 .tools input{width:20px;height:20px;accent-color:var(--or)}
 .add{background:var(--or);color:var(--orInk);border-color:var(--or);font-weight:700}
 #status{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
-.month{font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--soft);margin:26px 0 10px}
+.month{font:800 15px/1 "Barlow Condensed",Sarabun,sans-serif;letter-spacing:.02em;color:var(--soft);margin:26px 0 10px}
 .ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px}
 .day{text-align:center;border-radius:10px;background:var(--ink);color:var(--bg);padding:8px 0;align-self:start}
-.day b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
+.day b{display:block;font:800 30px/1 "Barlow Condensed",Sarabun,sans-serif}
 .day span{font-size:13px;font-weight:600}
 .t-training .day,.t-game .day{background:var(--or);color:var(--orInk)}
 .tag{font-size:13px;font-weight:600;color:var(--soft)}
-.ev h4{font:800 24px/1.1 "Barlow Condensed",sans-serif;margin:2px 0 4px}
+.ev h4{font:800 24px/1.1 "Barlow Condensed",Sarabun,sans-serif;margin:2px 0 4px}
 .meta{margin:0;color:var(--soft);font-weight:600}
 .notes{margin:6px 0 0;white-space:pre-wrap}
 .rsvp{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -81,7 +83,7 @@ body.picking{padding-bottom:130px}
 .sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:end center;z-index:20}
 .sheet form,#join form{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px max(4vw,18px) 26px;display:grid;gap:12px}
 @media(min-width:600px){.sheet{place-items:center}.sheet form{border-radius:18px}}
-h2{font:800 28px/1 "Barlow Condensed",sans-serif;margin:0}
+h2{font:800 28px/1 "Barlow Condensed",Sarabun,sans-serif;margin:0}
 form label{display:grid;gap:4px;font-weight:600;font-size:15px}
 form input,form select,form textarea{font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
 #dateList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
@@ -105,103 +107,104 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
     <path d="M168 0h-30c22 30 26 62 14 96 22-30 30-62 16-96z"/>
     <path d="M128 200c6-34 26-58 58-72-18 24-26 48-24 72z"/>
   </svg>
+  <button class="lang" id="lang" type="button">ไทย</button>
   <div class="wrap">
     <h1>Thailand Tigers</h1>
-    <p>Training, run club and games. Tell us if you're coming.</p>
+    <p data-i18n="tagline">Training, run club and games. Tell us if you're coming.</p>
   </div>
 </header>
-<div id="demo" hidden><div class="wrap">Demo mode with sample data. Nothing is saved. Team code: TIGERS. Admin code: ADMIN.</div></div>
+<div id="demo" hidden><div class="wrap" data-i18n="demo">Demo mode with sample data. Nothing is saved. Team code: TIGERS. Admin code: ADMIN.</div></div>
 
 <section id="join" class="wrap" hidden>
   <form id="joinForm" novalidate>
-    <h2>Join the team list</h2>
-    <label>Team code <input id="jCode" autocomplete="off" autocapitalize="characters" required></label>
-    <label>Your name <input id="jName" maxlength="40" autocomplete="name" required></label>
-    <p class="hint">Use the same name each time. Your teammates see this name.</p>
+    <h2 data-i18n="joinTitle">Join the team list</h2>
+    <label><span data-i18n="teamCode">Team code</span> <input id="jCode" autocomplete="off" autocapitalize="characters" required></label>
+    <label><span data-i18n="yourName">Your name</span> <input id="jName" maxlength="40" autocomplete="name" required></label>
+    <p class="hint" data-i18n="nameHint">Use the same name each time. Your teammates see this name.</p>
     <p class="err" id="jErr" hidden></p>
-    <div class="acts"><button type="submit" class="add" id="jGo">Continue</button></div>
+    <div class="acts"><button type="submit" class="add" id="jGo" data-i18n="continue">Continue</button></div>
   </form>
 </section>
 
 <div id="app" hidden>
   <nav class="bar" aria-label="Filter events">
     <div class="wrap" id="chips">
-      <button class="chip on" data-f="all">All</button>
-      <button class="chip" data-f="training">Training</button>
-      <button class="chip" data-f="run">Run club</button>
-      <button class="chip" data-f="game">Games</button>
-      <button class="chip" data-f="social">Club events</button>
+      <button class="chip on" data-f="all" data-i18n="fAll">All</button>
+      <button class="chip" data-f="training" data-i18n="fTraining">Training</button>
+      <button class="chip" data-f="run" data-i18n="fRun">Run club</button>
+      <button class="chip" data-f="game" data-i18n="fGame">Games</button>
+      <button class="chip" data-f="social" data-i18n="fSocial">Club events</button>
     </div>
   </nav>
   <main class="wrap">
-    <div class="me"><span>Signed in as <b id="meName"></b></span><button class="link" id="signOut">Change name</button></div>
+    <div class="me"><span><span data-i18n="signedIn">Signed in as</span> <b id="meName"></b></span><button class="link" id="signOut" data-i18n="changeName">Change name</button></div>
     <div class="tools">
-      <label><input type="checkbox" id="past"> Show past events</label>
-      <span class="admBtns"><button id="selBtn" hidden>Select</button><button class="add" id="addBtn" hidden>+ Add event</button></span>
+      <label><input type="checkbox" id="past"> <span data-i18n="showPast">Show past events</span></label>
+      <span class="admBtns"><button id="selBtn" hidden data-i18n="select">Select</button><button class="add" id="addBtn" hidden data-i18n="addBtn">+ Add event</button></span>
     </div>
     <p id="status" role="status" hidden></p>
     <section id="list" aria-live="polite"></section>
   </main>
   <footer class="wrap">
-    <span>Your RSVP shows your name to the team.</span>
-    <span><button class="link" id="refresh">Refresh</button> &nbsp; <button class="link" id="adminBtn">Admin</button></span>
+    <span data-i18n="footer">Your RSVP shows your name to the team.</span>
+    <span><button class="link" id="refresh" data-i18n="refresh">Refresh</button> &nbsp; <button class="link" id="adminBtn">Admin</button></span>
   </footer>
 </div>
 
 <div id="bulk" hidden><div class="wrap">
   <b id="bulkN"></b>
-  <button id="bulkAll">Select all</button>
+  <button id="bulkAll" data-i18n="selectAll">Select all</button>
   <button id="bulkDel" class="warn">Delete</button>
-  <button id="bulkCancel">Done</button>
+  <button id="bulkCancel" data-i18n="done">Done</button>
 </div></div>
 
 <div class="sheet" id="sheet" hidden>
   <form id="form" novalidate>
     <h2 id="formTitle">Add event</h2>
-    <label>Type
+    <label><span data-i18n="type">Type</span>
       <select id="fType">
-        <option value="training">Training</option>
-        <option value="run">Run club</option>
-        <option value="game">Game or tournament</option>
-        <option value="social">Club event</option>
+        <option value="training" data-i18n="oTraining">Training</option>
+        <option value="run" data-i18n="oRun">Run club</option>
+        <option value="game" data-i18n="oGame">Game or tournament</option>
+        <option value="social" data-i18n="oSocial">Club event</option>
       </select>
     </label>
-    <label>Title <input id="fTitle" maxlength="80" required></label>
+    <label><span data-i18n="title">Title</span> <input id="fTitle" maxlength="80" required></label>
     <div class="row">
-      <label>Date <input id="fDate" type="date" required></label>
-      <label>Start time <input id="fTime" type="time"></label>
+      <label><span data-i18n="date">Date</span> <input id="fDate" type="date" required></label>
+      <label><span data-i18n="time">Start time</span> <input id="fTime" type="time"></label>
     </div>
-    <label>Location <input id="fLoc" maxlength="100"></label>
-    <label>Notes <textarea id="fNotes" rows="3" maxlength="600" placeholder="What to bring, focus for the session, kit colour"></textarea></label>
-    <label id="repWrap">Repeat
+    <label><span data-i18n="location">Location</span> <input id="fLoc" maxlength="100"></label>
+    <label><span data-i18n="notes">Notes</span> <textarea id="fNotes" rows="3" maxlength="600" data-i18n-ph="notesPh" placeholder="What to bring, focus for the session, kit colour"></textarea></label>
+    <label id="repWrap"><span data-i18n="repeat">Repeat</span>
       <select id="fRep">
-        <option value="1">Once</option>
-        <option value="4">Weekly, 4 weeks</option>
-        <option value="8">Weekly, 8 weeks</option>
-        <option value="12">Weekly, 12 weeks</option>
-        <option value="16">Weekly, 16 weeks</option>
+        <option value="1" data-i18n="once">Once</option>
+        <option value="4" data-i18n="w4">Weekly, 4 weeks</option>
+        <option value="8" data-i18n="w8">Weekly, 8 weeks</option>
+        <option value="12" data-i18n="w12">Weekly, 12 weeks</option>
+        <option value="16" data-i18n="w16">Weekly, 16 weeks</option>
       </select>
     </label>
     <div id="dates" hidden>
-      <p class="hint">Untick the dates with no event.</p>
+      <p class="hint" data-i18n="untick">Untick the dates with no event.</p>
       <div id="dateList"></div>
     </div>
     <p class="err" id="fErr" hidden></p>
     <div class="acts">
-      <button type="button" data-close>Cancel</button>
-      <button type="submit" class="add" id="save">Save</button>
+      <button type="button" data-close data-i18n="cancel">Cancel</button>
+      <button type="submit" class="add" id="save" data-i18n="save">Save</button>
     </div>
   </form>
 </div>
 
 <div class="sheet" id="adminSheet" hidden>
   <form id="adminForm" novalidate>
-    <h2>Admin</h2>
-    <label>Admin code <input id="aCode" type="password" autocomplete="off" required></label>
+    <h2 data-i18n="admin">Admin</h2>
+    <label><span data-i18n="adminCode">Admin code</span> <input id="aCode" type="password" autocomplete="off" required></label>
     <p class="err" id="aErr" hidden></p>
     <div class="acts">
-      <button type="button" data-close>Cancel</button>
-      <button type="submit" class="add" id="aGo">Unlock</button>
+      <button type="button" data-close data-i18n="cancel">Cancel</button>
+      <button type="submit" class="add" id="aGo" data-i18n="unlock">Unlock</button>
     </div>
   </form>
 </div>
@@ -209,17 +212,61 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
 <script>
 {
 const DEMO=!SUPABASE_URL||!SUPABASE_KEY;
-const TYPES={training:{l:'Training',t:'Saturday training',loc:''},run:{l:'Run club',t:'Run Club',loc:'Rama 9 Park'},game:{l:'Game',t:'Game day',loc:''},social:{l:'Club event',t:'Club event',loc:''}};
-const LBL={yes:'Going',maybe:'Maybe',no:"Can't go"};
-const ERR={bad_code:'That team code is not correct.',bad_name:'Enter a name of 2 to 40 characters.',bad_admin:'That admin code is not correct.',bad_player:'Your sign-in has expired. Tap "Change name" and join again.',bad_event:'Add a title and a date.'};
+// Default titles are saved to the database, so they stay in English.
+const TYPES={training:{t:'Saturday training',loc:''},run:{t:'Run Club',loc:'Rama 9 Park'},game:{t:'Game day',loc:''},social:{t:'Club event',loc:''}};
+// ---- Text in English and Thai. {n} is a number. ----
+const TEXT={
+en:{tagline:"Training, run club and games. Tell us if you're coming.",
+ demo:'Demo mode with sample data. Nothing is saved. Team code: TIGERS. Admin code: ADMIN.',
+ joinTitle:'Join the team list',teamCode:'Team code',yourName:'Your name',nameHint:'Use the same name each time. Your teammates see this name.',continue:'Continue',
+ fAll:'All',fTraining:'Training',fRun:'Run club',fGame:'Games',fSocial:'Club events',
+ signedIn:'Signed in as',changeName:'Change name',showPast:'Show past events',select:'Select',addBtn:'+ Add event',
+ footer:'Your RSVP shows your name to the team.',refresh:'Refresh',admin:'Admin',leaveAdmin:'Leave admin',
+ selectAll:'Select all',del:'Delete',done:'Done',nSelected:'{n} selected',tapDelN:'Tap again to delete {n}',tapDel:'Tap again to delete',deleting:'Deleting…',
+ addTitle:'Add event',editTitle:'Edit event',type:'Type',oTraining:'Training',oRun:'Run club',oGame:'Game or tournament',oSocial:'Club event',
+ title:'Title',date:'Date',time:'Start time',location:'Location',notes:'Notes',notesPh:'What to bring, focus for the session, kit colour',
+ repeat:'Repeat',once:'Once',w4:'Weekly, 4 weeks',w8:'Weekly, 8 weeks',w12:'Weekly, 12 weeks',w16:'Weekly, 16 weeks',
+ untick:'Untick the dates with no event.',cancel:'Cancel',save:'Save',adminCode:'Admin code',unlock:'Unlock',
+ tTraining:'Training',tRun:'Run club',tGame:'Game',tSocial:'Club event',tEvent:'Event',
+ yes:'Going',maybe:'Maybe',no:"Can't go",nGoing:'{n} going',nMaybe:'{n} maybe',nNo:"{n} can't",noAnswers:'No answers yet.',
+ edit:'Edit',pick:'Select this event',yourAnswer:'Your answer',
+ noPast:'No past events.',noUpAdmin:'No upcoming events. Tap “Add event” to post the first one.',noUp:'No upcoming events yet. Check back soon.',
+ loading:'Loading events…',tickOne:'Tick one date or more.',
+ network:'Could not reach the server. Check your connection and try again.',
+ bad_code:'That team code is not correct.',bad_name:'Enter a name of 2 to 40 characters.',bad_admin:'That admin code is not correct.',
+ bad_player:'Your sign-in has expired. Tap “Change name” and join again.',bad_event:'Add a title and a date.'},
+th:{tagline:'ซ้อม รันคลับ และแข่งขัน แจ้งให้เรารู้ว่าคุณจะมาหรือไม่',
+ demo:'โหมดสาธิตพร้อมข้อมูลตัวอย่าง ไม่มีการบันทึกข้อมูล รหัสทีม: TIGERS รหัสผู้ดูแล: ADMIN',
+ joinTitle:'เข้าร่วมรายชื่อทีม',teamCode:'รหัสทีม',yourName:'ชื่อของคุณ',nameHint:'ใช้ชื่อเดิมทุกครั้ง เพื่อนร่วมทีมจะเห็นชื่อนี้',continue:'ดำเนินการต่อ',
+ fAll:'ทั้งหมด',fTraining:'ซ้อม',fRun:'รันคลับ',fGame:'แข่งขัน',fSocial:'กิจกรรมสโมสร',
+ signedIn:'เข้าสู่ระบบในชื่อ',changeName:'เปลี่ยนชื่อ',showPast:'แสดงกิจกรรมที่ผ่านมา',select:'เลือก',addBtn:'+ เพิ่มกิจกรรม',
+ footer:'ทีมจะเห็นชื่อของคุณเมื่อคุณตอบรับ',refresh:'รีเฟรช',admin:'ผู้ดูแล',leaveAdmin:'ออกจากโหมดผู้ดูแล',
+ selectAll:'เลือกทั้งหมด',del:'ลบ',done:'เสร็จ',nSelected:'เลือกแล้ว {n} รายการ',tapDelN:'แตะอีกครั้งเพื่อลบ {n} รายการ',tapDel:'แตะอีกครั้งเพื่อลบ',deleting:'กำลังลบ…',
+ addTitle:'เพิ่มกิจกรรม',editTitle:'แก้ไขกิจกรรม',type:'ประเภท',oTraining:'ซ้อม',oRun:'รันคลับ',oGame:'แข่งขันหรือทัวร์นาเมนต์',oSocial:'กิจกรรมสโมสร',
+ title:'ชื่อกิจกรรม',date:'วันที่',time:'เวลาเริ่ม',location:'สถานที่',notes:'หมายเหตุ',notesPh:'สิ่งที่ต้องนำมา จุดเน้นของการซ้อม สีชุด',
+ repeat:'ทำซ้ำ',once:'ครั้งเดียว',w4:'ทุกสัปดาห์ 4 สัปดาห์',w8:'ทุกสัปดาห์ 8 สัปดาห์',w12:'ทุกสัปดาห์ 12 สัปดาห์',w16:'ทุกสัปดาห์ 16 สัปดาห์',
+ untick:'เอาเครื่องหมายออกจากวันที่ไม่มีกิจกรรม',cancel:'ยกเลิก',save:'บันทึก',adminCode:'รหัสผู้ดูแล',unlock:'ปลดล็อก',
+ tTraining:'ซ้อม',tRun:'รันคลับ',tGame:'แข่งขัน',tSocial:'กิจกรรมสโมสร',tEvent:'กิจกรรม',
+ yes:'ไป',maybe:'อาจจะ',no:'ไม่ไป',nGoing:'ไป {n} คน',nMaybe:'อาจจะ {n} คน',nNo:'ไม่ไป {n} คน',noAnswers:'ยังไม่มีคำตอบ',
+ edit:'แก้ไข',pick:'เลือกกิจกรรมนี้',yourAnswer:'คำตอบของคุณ',
+ noPast:'ไม่มีกิจกรรมที่ผ่านมา',noUpAdmin:'ยังไม่มีกิจกรรมที่จะมาถึง แตะ “เพิ่มกิจกรรม” เพื่อโพสต์กิจกรรมแรก',noUp:'ยังไม่มีกิจกรรมที่จะมาถึง โปรดกลับมาดูใหม่ภายหลัง',
+ loading:'กำลังโหลดกิจกรรม…',tickOne:'เลือกอย่างน้อยหนึ่งวัน',
+ network:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง',
+ bad_code:'รหัสทีมไม่ถูกต้อง',bad_name:'ใส่ชื่อยาว 2 ถึง 40 ตัวอักษร',bad_admin:'รหัสผู้ดูแลไม่ถูกต้อง',
+ bad_player:'การเข้าสู่ระบบหมดอายุ แตะ “เปลี่ยนชื่อ” แล้วเข้าร่วมอีกครั้ง',bad_event:'ใส่ชื่อกิจกรรมและวันที่'}
+};
+const TAG={training:'tTraining',run:'tRun',game:'tGame',social:'tSocial'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
-const fmt=(d,o)=>d.toLocaleDateString('en-GB',o);
+let lang='en';
+const t=(k,n)=>String((TEXT[lang]&&TEXT[lang][k])??TEXT.en[k]??k).replace('{n}',n);
+const fmt=(d,o)=>d.toLocaleDateString(lang==='th'?'th-TH':'en-GB',o);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const msg=e=>ERR[e&&e.message]||'Could not reach the server. Check your connection and try again.';
+const ERRK=['bad_code','bad_name','bad_admin','bad_player','bad_event'];
+const msg=e=>t(ERRK.includes(e&&e.message)?e.message:'network');
 
 // ---- Server calls. Demo mode uses sample data in memory. ----
 function demoApi(){
@@ -265,12 +312,12 @@ function status(m){const s=$('#status');s.textContent=m||'';s.hidden=!m}
 
 function counts(id){const c={yes:[],maybe:[],no:[]};for(const r of rsvps)if(r.event_id===id&&c[r.status])c[r.status].push(r.name);return c}
 function who(c){
-  const line=(k,a)=>a.length?`<p><b>${LBL[k]} (${a.length}):</b> ${a.map(esc).join(', ')}</p>`:'';
-  return `<div class="who">${line('yes',c.yes)+line('maybe',c.maybe)+line('no',c.no)||'<p>No answers yet.</p>'}</div>`;
+  const line=(k,a)=>a.length?`<p><b>${t(k)} (${a.length}):</b> ${a.map(esc).join(', ')}</p>`:'';
+  return `<div class="who">${line('yes',c.yes)+line('maybe',c.maybe)+line('no',c.no)||`<p>${t('noAnswers')}</p>`}</div>`;
 }
 function render(){
-  const t=dstr(new Date());
-  const list=events.filter(e=>(filter==='all'||e.type===filter)&&(showPast?e.date<t:e.date>=t))
+  const today=dstr(new Date());
+  const list=events.filter(e=>(filter==='all'||e.type===filter)&&(showPast?e.date<today:e.date>=today))
     .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   if(showPast)list.reverse();
   $('#addBtn').hidden=!adminCode;
@@ -279,30 +326,30 @@ function render(){
   for(const id of [...sel])if(!events.some(e=>e.id===id))sel.delete(id);
   $('#selBtn').hidden=!adminCode||selMode;
   $('#bulk').hidden=!selMode;document.body.classList.toggle('picking',selMode);
-  $('#bulkN').textContent=sel.size+' selected';
+  $('#bulkN').textContent=t('nSelected',sel.size);
   $('#bulkDel').disabled=!sel.size;
-  $('#bulkDel').textContent=armBulk&&sel.size?'Tap again to delete '+sel.size:'Delete';
-  $('#adminBtn').textContent=adminCode?'Leave admin':'Admin';
-  if(!list.length){$('#list').innerHTML=`<p class="empty">${showPast?'No past events.':adminCode?'No upcoming events. Tap “Add event” to post the first one.':'No upcoming events yet. Check back soon.'}</p>`;return}
+  $('#bulkDel').textContent=armBulk&&sel.size?t('tapDelN',sel.size):t('del');
+  $('#adminBtn').textContent=adminCode?t('leaveAdmin'):t('admin');
+  if(!list.length){$('#list').innerHTML=`<p class="empty">${t(showPast?'noPast':adminCode?'noUpAdmin':'noUp')}</p>`;return}
   let html='',month='';
   for(const e of list){
     const d=parse(e.date),m=fmt(d,{month:'long',year:'numeric'});
     if(m!==month){html+=`<h3 class="month">${esc(m)}</h3>`;month=m}
     const c=counts(e.id),mine=(rsvps.find(r=>r.event_id===e.id&&r.player_id===session.id)||{}).status;
-    const sum=`${c.yes.length} going`+(c.maybe.length?` · ${c.maybe.length} maybe`:'')+(c.no.length?` · ${c.no.length} can't`:'');
+    const sum=t('nGoing',c.yes.length)+(c.maybe.length?' · '+t('nMaybe',c.maybe.length):'')+(c.no.length?' · '+t('nNo',c.no.length):'');
     html+=`<article class="ev t-${esc(e.type)}" data-id="${esc(e.id)}">
       <div class="day"><b>${d.getDate()}</b><span>${esc(fmt(d,{weekday:'short'}))}</span></div>
       <div>
-        <span class="tag">${esc((TYPES[e.type]||{}).l||'Event')}</span>
+        <span class="tag">${esc(t(TAG[e.type]||'tEvent'))}</span>
         <h4>${esc(e.title)}</h4>
         <p class="meta">${[e.time,e.location].filter(Boolean).map(esc).join(' · ')}</p>
         ${e.notes?`<p class="notes">${esc(e.notes)}</p>`:''}
-        <div class="rsvp" role="group" aria-label="Your answer">
-          ${['yes','maybe','no'].map(v=>`<button data-r="${v}" class="${mine===v?'on':''}" aria-pressed="${mine===v}" ${showPast?'disabled':''}>${LBL[v]}</button>`).join('')}
+        <div class="rsvp" role="group" aria-label="${esc(t('yourAnswer'))}">
+          ${['yes','maybe','no'].map(v=>`<button data-r="${v}" class="${mine===v?'on':''}" aria-pressed="${mine===v}" ${showPast?'disabled':''}>${t(v)}</button>`).join('')}
         </div>
         <button class="link count" data-who aria-expanded="${open.has(e.id)}">${sum}</button>
         ${open.has(e.id)?who(c):''}
-        ${adminCode&&selMode?`<div class="adm"><label class="pick"><input type="checkbox" data-pick ${sel.has(e.id)?'checked':''}> Select this event</label></div>`:adminCode?`<div class="adm"><button data-edit>Edit</button><button data-del class="${armDel===e.id?'warn':''}">${armDel===e.id?'Tap again to delete':'Delete'}</button></div>`:''}
+        ${adminCode&&selMode?`<div class="adm"><label class="pick"><input type="checkbox" data-pick ${sel.has(e.id)?'checked':''}> ${t('pick')}</label></div>`:adminCode?`<div class="adm"><button data-edit>${t('edit')}</button><button data-del class="${armDel===e.id?'warn':''}">${armDel===e.id?t('tapDel'):t('del')}</button></div>`:''}
       </div></article>`;
   }
   $('#list').innerHTML=html;
@@ -310,7 +357,7 @@ function render(){
 
 async function load(quiet){
   if(!session)return;
-  if(!quiet)status('Loading events…');
+  if(!quiet)status(t('loading'));
   try{const d=await rpc('tt_load',{p_code:session.code});events=d.events||[];rsvps=d.rsvps||[];status('');render()}
   catch(e){if(e.message==='bad_code'){signOut();return}status(msg(e));render()}
 }
@@ -371,7 +418,7 @@ $('#bulkAll').addEventListener('click',()=>{
 $('#bulkDel').addEventListener('click',async()=>{
   if(!sel.size)return;
   if(!armBulk){armBulk=true;render();setTimeout(()=>{if(armBulk){armBulk=false;render()}},5000);return}
-  armBulk=false;$('#bulkDel').disabled=true;$('#bulkDel').textContent='Deleting…';
+  armBulk=false;$('#bulkDel').disabled=true;$('#bulkDel').textContent=t('deleting');
   try{for(const id of [...sel]){await rpc('tt_delete_event',{p_admin:adminCode,p_id:id});sel.delete(id)}
     selMode=false;status('')}
   catch(x){status(msg(x))}
@@ -410,7 +457,7 @@ $('#fRep').addEventListener('change',drawDates);
 $('#fDate').addEventListener('change',drawDates);
 function openForm(ev){
   editing=ev||null;
-  $('#formTitle').textContent=ev?'Edit event':'Add event';
+  $('#formTitle').textContent=ev?t('editTitle'):t('addTitle');
   $('#repWrap').hidden=!!ev;
   $('#fType').value=ev?ev.type:'training';
   $('#fTitle').value=ev?ev.title:TYPES.training.t;
@@ -422,8 +469,8 @@ function openForm(ev){
   $('#sheet').hidden=false;$('#fTitle').focus();
 }
 $('#fType').addEventListener('change',()=>{
-  if(editing)return;const t=TYPES[$('#fType').value];
-  $('#fTitle').value=t.t;$('#fLoc').value=t.loc;
+  if(editing)return;const ty=TYPES[$('#fType').value];
+  $('#fTitle').value=ty.t;$('#fLoc').value=ty.loc;
 });
 $('#addBtn').addEventListener('click',()=>openForm());
 const closeSheets=()=>{$('#sheet').hidden=true;$('#adminSheet').hidden=true};
@@ -433,15 +480,30 @@ $('#form').addEventListener('submit',async e=>{
   e.preventDefault();const err=$('#fErr');err.hidden=true;
   const a={p_admin:adminCode,p_id:editing?editing.id:null,p_type:$('#fType').value,p_title:$('#fTitle').value.trim(),p_date:$('#fDate').value,
     p_time:$('#fTime').value,p_location:$('#fLoc').value.trim(),p_notes:$('#fNotes').value.trim(),p_repeat:1};
-  if(!a.p_title||!a.p_date){err.textContent=ERR.bad_event;err.hidden=false;return}
+  if(!a.p_title||!a.p_date){err.textContent=t('bad_event');err.hidden=false;return}
   const many=!editing&&+$('#fRep').value>1;
   const days=many?[...document.querySelectorAll('#dateList input:checked')].map(c=>c.value):[a.p_date];
-  if(!days.length){err.textContent='Tick one date or more.';err.hidden=false;return}
+  if(!days.length){err.textContent=t('tickOne');err.hidden=false;return}
   $('#save').disabled=true;
   try{for(const d of days)await rpc('tt_save_event',{...a,p_date:d});$('#sheet').hidden=true;await load(true)}
   catch(x){err.textContent=msg(x);err.hidden=false}
   $('#save').disabled=false;
 });
+
+// ---- Language ----
+function applyLang(){
+  document.documentElement.lang=lang;
+  for(const el of document.querySelectorAll('[data-i18n]'))el.textContent=t(el.dataset.i18n);
+  for(const el of document.querySelectorAll('[data-i18n-ph]'))el.placeholder=t(el.dataset.i18nPh);
+  $('#lang').textContent=lang==='th'?'EN':'ไทย';
+  $('#lang').setAttribute('aria-label',lang==='th'?'Switch to English':'เปลี่ยนเป็นภาษาไทย');
+  if(!$('#sheet').hidden){$('#formTitle').textContent=editing?t('editTitle'):t('addTitle');drawDates()}
+  if(!$('#status').hidden&&$('#status').textContent===TEXT[lang==='th'?'en':'th'].loading)status(t('loading'));
+  if(session)render();
+}
+$('#lang').addEventListener('click',()=>{lang=lang==='th'?'en':'th';store.set('tt_lang',lang);applyLang()});
+{const saved=store.get('tt_lang');lang=saved==='th'||saved==='en'?saved:(/^th\b/i.test(navigator.language||'')?'th':'en')}
+applyLang();
 
 show();
 }
