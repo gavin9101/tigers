@@ -68,6 +68,15 @@ header svg{position:absolute;right:-20px;top:0;height:100%;width:min(55%,380px);
 .adm{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .adm button{min-height:38px;font-size:14px}
 .adm .warn{background:var(--no);border-color:var(--no);color:#fff}
+.admBtns{display:flex;gap:8px}
+.pick{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:600;cursor:pointer}
+.pick input{width:22px;height:22px;accent-color:var(--or)}
+#bulk{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ink);color:var(--bg);padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+#bulk .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bulk b{flex:1 1 100%;font-weight:600}
+#bulk button{flex:1 1 90px;border-color:currentColor;color:inherit;font-weight:600}
+#bulk .warn{background:var(--no);border-color:var(--no);color:#fff}
+body.picking{padding-bottom:130px}
 .empty{color:var(--soft);padding:24px 0}
 .sheet{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:end center;z-index:20}
 .sheet form,#join form{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:22px max(4vw,18px) 26px;display:grid;gap:12px}
@@ -75,6 +84,9 @@ header svg{position:absolute;right:-20px;top:0;height:100%;width:min(55%,380px);
 h2{font:800 28px/1 "Barlow Condensed",sans-serif;margin:0}
 form label{display:grid;gap:4px;font-weight:600;font-size:15px}
 form input,form select,form textarea{font-size:16px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+#dateList{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+#dateList label{display:flex;gap:10px;align-items:center;min-height:42px;font-weight:400;font-size:16px}
+#dateList input{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--or)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
 .err{color:var(--no);margin:0;font-weight:600}
@@ -118,14 +130,14 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
       <button class="chip" data-f="training">Training</button>
       <button class="chip" data-f="run">Run club</button>
       <button class="chip" data-f="game">Games</button>
-      <button class="chip" data-f="social">Social</button>
+      <button class="chip" data-f="social">Club events</button>
     </div>
   </nav>
   <main class="wrap">
     <div class="me"><span>Signed in as <b id="meName"></b></span><button class="link" id="signOut">Change name</button></div>
     <div class="tools">
       <label><input type="checkbox" id="past"> Show past events</label>
-      <button class="add" id="addBtn" hidden>+ Add event</button>
+      <span class="admBtns"><button id="selBtn" hidden>Select</button><button class="add" id="addBtn" hidden>+ Add event</button></span>
     </div>
     <p id="status" role="status" hidden></p>
     <section id="list" aria-live="polite"></section>
@@ -136,6 +148,13 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
   </footer>
 </div>
 
+<div id="bulk" hidden><div class="wrap">
+  <b id="bulkN"></b>
+  <button id="bulkAll">Select all</button>
+  <button id="bulkDel" class="warn">Delete</button>
+  <button id="bulkCancel">Done</button>
+</div></div>
+
 <div class="sheet" id="sheet" hidden>
   <form id="form" novalidate>
     <h2 id="formTitle">Add event</h2>
@@ -144,7 +163,7 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
         <option value="training">Training</option>
         <option value="run">Run club</option>
         <option value="game">Game or tournament</option>
-        <option value="social">Social</option>
+        <option value="social">Club event</option>
       </select>
     </label>
     <label>Title <input id="fTitle" maxlength="80" required></label>
@@ -160,8 +179,13 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
         <option value="4">Weekly, 4 weeks</option>
         <option value="8">Weekly, 8 weeks</option>
         <option value="12">Weekly, 12 weeks</option>
+        <option value="16">Weekly, 16 weeks</option>
       </select>
     </label>
+    <div id="dates" hidden>
+      <p class="hint">Untick the dates with no event.</p>
+      <div id="dateList"></div>
+    </div>
     <p class="err" id="fErr" hidden></p>
     <div class="acts">
       <button type="button" data-close>Cancel</button>
@@ -185,7 +209,7 @@ footer{color:var(--soft);font-size:13px;padding:30px 0 40px;display:flex;flex-wr
 <script>
 {
 const DEMO=!SUPABASE_URL||!SUPABASE_KEY;
-const TYPES={training:{l:'Training',t:'Saturday training',loc:''},run:{l:'Run club',t:'Run Club',loc:'Rama 9 Park'},game:{l:'Game',t:'Game day',loc:''},social:{l:'Social',t:'Team social',loc:''}};
+const TYPES={training:{l:'Training',t:'Saturday training',loc:''},run:{l:'Run club',t:'Run Club',loc:'Rama 9 Park'},game:{l:'Game',t:'Game day',loc:''},social:{l:'Club event',t:'Club event',loc:''}};
 const LBL={yes:'Going',maybe:'Maybe',no:"Can't go"};
 const ERR={bad_code:'That team code is not correct.',bad_name:'Enter a name of 2 to 40 characters.',bad_admin:'That admin code is not correct.',bad_player:'Your sign-in has expired. Tap "Change name" and join again.',bad_event:'Add a title and a date.'};
 const $=s=>document.querySelector(s);
@@ -235,6 +259,7 @@ async function rpc(fn,args){
 let session=DEMO?null:store.get('tt_session');   // {code,id,name}
 let adminCode=DEMO?null:store.get('tt_admin');
 let events=[],rsvps=[],filter='all',showPast=false,editing=null,armDel=null,busy=false;
+let selMode=false,armBulk=false,visible=[];const sel=new Set();
 const open=new Set();
 function status(m){const s=$('#status');s.textContent=m||'';s.hidden=!m}
 
@@ -249,6 +274,14 @@ function render(){
     .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
   if(showPast)list.reverse();
   $('#addBtn').hidden=!adminCode;
+  if(!adminCode)selMode=false;
+  visible=list.map(e=>e.id);
+  for(const id of [...sel])if(!events.some(e=>e.id===id))sel.delete(id);
+  $('#selBtn').hidden=!adminCode||selMode;
+  $('#bulk').hidden=!selMode;document.body.classList.toggle('picking',selMode);
+  $('#bulkN').textContent=sel.size+' selected';
+  $('#bulkDel').disabled=!sel.size;
+  $('#bulkDel').textContent=armBulk&&sel.size?'Tap again to delete '+sel.size:'Delete';
   $('#adminBtn').textContent=adminCode?'Leave admin':'Admin';
   if(!list.length){$('#list').innerHTML=`<p class="empty">${showPast?'No past events.':adminCode?'No upcoming events. Tap “Add event” to post the first one.':'No upcoming events yet. Check back soon.'}</p>`;return}
   let html='',month='';
@@ -269,7 +302,7 @@ function render(){
         </div>
         <button class="link count" data-who aria-expanded="${open.has(e.id)}">${sum}</button>
         ${open.has(e.id)?who(c):''}
-        ${adminCode?`<div class="adm"><button data-edit>Edit</button><button data-del class="${armDel===e.id?'warn':''}">${armDel===e.id?'Tap again to delete':'Delete'}</button></div>`:''}
+        ${adminCode&&selMode?`<div class="adm"><label class="pick"><input type="checkbox" data-pick ${sel.has(e.id)?'checked':''}> Select this event</label></div>`:adminCode?`<div class="adm"><button data-edit>Edit</button><button data-del class="${armDel===e.id?'warn':''}">${armDel===e.id?'Tap again to delete':'Delete'}</button></div>`:''}
       </div></article>`;
   }
   $('#list').innerHTML=html;
@@ -323,6 +356,27 @@ $('#list').addEventListener('click',async e=>{
     try{await rpc('tt_delete_event',{p_admin:adminCode,p_id:id});await load(true)}catch(x){status(msg(x));render()}
   }
 });
+// ---- Admin: select and delete many events ----
+$('#list').addEventListener('change',e=>{
+  if(!e.target.matches('[data-pick]'))return;
+  const id=e.target.closest('.ev').dataset.id;
+  e.target.checked?sel.add(id):sel.delete(id);armBulk=false;render();
+});
+$('#selBtn').addEventListener('click',()=>{selMode=true;sel.clear();armBulk=false;render()});
+$('#bulkCancel').addEventListener('click',()=>{selMode=false;sel.clear();armBulk=false;render()});
+$('#bulkAll').addEventListener('click',()=>{
+  const all=visible.length&&visible.every(id=>sel.has(id));
+  for(const id of visible)all?sel.delete(id):sel.add(id);armBulk=false;render();
+});
+$('#bulkDel').addEventListener('click',async()=>{
+  if(!sel.size)return;
+  if(!armBulk){armBulk=true;render();setTimeout(()=>{if(armBulk){armBulk=false;render()}},5000);return}
+  armBulk=false;$('#bulkDel').disabled=true;$('#bulkDel').textContent='Deleting…';
+  try{for(const id of [...sel]){await rpc('tt_delete_event',{p_admin:adminCode,p_id:id});sel.delete(id)}
+    selMode=false;status('')}
+  catch(x){status(msg(x))}
+  await load(true);
+});
 $('#chips').addEventListener('click',e=>{
   const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;
   for(const c of document.querySelectorAll('.chip'))c.classList.toggle('on',c===b);render();
@@ -344,6 +398,16 @@ $('#adminForm').addEventListener('submit',async e=>{
 
 // ---- Event form ----
 function nextSat(){const d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));return dstr(d)}
+function drawDates(){
+  const n=+$('#fRep').value,start=$('#fDate').value,box=$('#dates');
+  if(editing||n<2||!start){box.hidden=true;$('#dateList').innerHTML='';return}
+  let h='';
+  for(let i=0;i<n;i++){const d=parse(start);d.setDate(d.getDate()+7*i);
+    h+=`<label><input type="checkbox" value="${dstr(d)}" checked> ${esc(fmt(d,{weekday:'short',day:'numeric',month:'short'}))}</label>`}
+  $('#dateList').innerHTML=h;box.hidden=false;
+}
+$('#fRep').addEventListener('change',drawDates);
+$('#fDate').addEventListener('change',drawDates);
 function openForm(ev){
   editing=ev||null;
   $('#formTitle').textContent=ev?'Edit event':'Add event';
@@ -354,7 +418,7 @@ function openForm(ev){
   $('#fTime').value=(ev&&ev.time)||'';
   $('#fLoc').value=(ev&&ev.location)||'';
   $('#fNotes').value=(ev&&ev.notes)||'';
-  $('#fRep').value='1';$('#fErr').hidden=true;
+  $('#fRep').value='1';$('#fErr').hidden=true;drawDates();
   $('#sheet').hidden=false;$('#fTitle').focus();
 }
 $('#fType').addEventListener('change',()=>{
@@ -368,10 +432,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();const err=$('#fErr');err.hidden=true;
   const a={p_admin:adminCode,p_id:editing?editing.id:null,p_type:$('#fType').value,p_title:$('#fTitle').value.trim(),p_date:$('#fDate').value,
-    p_time:$('#fTime').value,p_location:$('#fLoc').value.trim(),p_notes:$('#fNotes').value.trim(),p_repeat:editing?1:+$('#fRep').value};
+    p_time:$('#fTime').value,p_location:$('#fLoc').value.trim(),p_notes:$('#fNotes').value.trim(),p_repeat:1};
   if(!a.p_title||!a.p_date){err.textContent=ERR.bad_event;err.hidden=false;return}
+  const many=!editing&&+$('#fRep').value>1;
+  const days=many?[...document.querySelectorAll('#dateList input:checked')].map(c=>c.value):[a.p_date];
+  if(!days.length){err.textContent='Tick one date or more.';err.hidden=false;return}
   $('#save').disabled=true;
-  try{await rpc('tt_save_event',a);$('#sheet').hidden=true;await load(true)}
+  try{for(const d of days)await rpc('tt_save_event',{...a,p_date:d});$('#sheet').hidden=true;await load(true)}
   catch(x){err.textContent=msg(x);err.hidden=false}
   $('#save').disabled=false;
 });
